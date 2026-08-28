@@ -1,0 +1,53 @@
+{
+  "name": "etiquetas-sallo",
+  "version": "1.1.1",
+  "description": "Programa local para impressao de etiquetas de conferencia OP, volumes e bloqueio de A4 na Zebra.",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "electron:build": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "br.com.sallo.etiquetas",
+    "productName": "Etiquetas Sallo",
+    "directories": {
+      "output": "dist-atualizado"
+    },
+    "files": [
+      "index.html",
+      "assets/**/*",
+      "electron/**/*",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "service",
+        "to": "service",
+        "filter": [
+          "zebra-a4-guard.ps1",
+          "install-guard.ps1",
+          "uninstall-guard.ps1"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Etiquetas Sallo",
+      "include": "build/installer.nsh",
+      "artifactName": "Etiquetas Sallo Setup ${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

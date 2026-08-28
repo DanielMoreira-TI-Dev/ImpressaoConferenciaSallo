@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etiquetas Sallo</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --ink: #15191f;
+      --muted: #5e6875;
+      --line: #d9dee6;
+      --accent: #1167b1;
+      --accent-dark: #0b4f8b;
+      --warn: #8a5300;
+      --shadow: 0 12px 34px rgba(27, 37, 51, .12);
+      --label-w: 100mm;
+      --label-h: 65mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 7px 12px;
+    }
+
+    button:hover {
+      border-color: #aeb8c6;
+      background: #f8fafc;
+    }
+
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    button.primary:hover {
+      background: var(--accent-dark);
+    }
+
+    button.icon {
+      width: 36px;
+      padding: 0;
+      font-weight: 700;
+    }
+
+    button.active {
+      border-color: var(--accent);
+      background: #e9f3fc;
+      color: var(--accent-dark);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 9px;
+    }
+
+    input[type="number"] {
+      text-align: right;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .brand {
+      min-width: 220px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7f9fb;
+    }
+
+    .tabs button {
+      border-color: transparent;
+      background: transparent;
+      font-weight: 700;
+    }
+
+    .tabs button.active {
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .09);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) 1fr;
+      min-height: 0;
+    }
+
+    .sidebar {
+      overflow: auto;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toolbar select {
+      width: auto;
+      min-width: 86px;
+    }
+
+    .editor {
+      min-height: 230px;
+      max-height: 42vh;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      padding: 14px;
+      outline: 0;
+      line-height: 1.25;
+    }
+
+    .editor:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(17, 103, 177, .12);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .printer-status {
+      padding: 10px 12px;
+      border: 1px solid #d7e6f5;
+      border-radius: 8px;
+      background: #f3f8fd;
+      color: #0b4f8b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(18, 28, 40, .48);
+    }
+
+    .modal {
+      width: min(480px, 100%);
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal.settings {
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-error {
+      min-height: 18px;
+      color: #b42318;
+      font-size: 13px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .preview-area {
+      min-width: 0;
+      overflow: auto;
+      padding: 22px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .035) 1px, transparent 1px),
+        linear-gradient(rgba(0, 0, 0, .035) 1px, transparent 1px),
+        #eef1f5;
+      background-size: 18px 18px;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto 14px;
+      max-width: 980px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .preview-count {
+      color: var(--ink);
+    }
+
+    .sheet-list {
+      display: grid;
+      gap: 18px;
+      justify-content: center;
+      padding-bottom: 32px;
+    }
+
+    .label-page {
+      width: var(--label-w);
+      min-width: var(--label-w);
+      height: var(--label-h);
+      background: #fff;
+      color: #20242a;
+      box-shadow: var(--shadow);
+      border: 1px dashed #c7cdd6;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .label-inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 7mm;
+    }
+
+    .free-label {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-size: 22pt;
+      line-height: 1.15;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .op-label,
+    .volumes-label {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: 12mm 1fr;
+      gap: 2mm;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .heli-logo {
+      width: 46mm;
+      height: 11mm;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .heli-logo img {
+      width: 46mm;
+      height: 46mm;
+      object-fit: contain;
+      transform: translateY(-13mm);
+    }
+
+    .op-info {
+      display: grid;
+      gap: 1.5mm;
+      justify-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .op-number {
+      font-size: 32pt;
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .op-small {
+      font-size: 17pt;
+      font-weight: 800;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .op-volume {
+      font-size: 36pt;
+      font-weight: 900;
+      line-height: .95;
+      white-space: nowrap;
+    }
+
+    .volumes-label .op-number {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .topbar,
+      .workspace {
+        display: block;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+
+      .brand,
+      .tabs,
+      .actions {
+        margin-bottom: 10px;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media print {
+      @page {
+        size: var(--label-w) var(--label-h);
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: var(--label-w);
+        margin: 0;
+        background: #fff;
+      }
+
+      .topbar,
+      .sidebar,
+      .preview-head,
+      .overlay {
+        display: none !important;
+      }
+
+      .app,
+      .workspace,
+      .preview-area,
+      .sheet-list {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+        background: #fff;
+      }
+
+      .label-page {
+        width: var(--label-w);
+        min-width: 0;
+        height: var(--label-h);
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Etiquetas Sallo</strong>
+        <span>editor local com previa e impressao direta</span>
+      </div>
+
+      <nav class="tabs" aria-label="Modo de trabalho">
+        <button id="tabFree" class="active" type="button">Livre</button>
+        <button id="tabOp" type="button">Conferencia OP</button>
+        <button id="tabVolumes" type="button">Volumes</button>
+      </nav>
+
+      <div class="actions">
+        <button id="btnSettings" type="button">Configuracao</button>
+        <button id="btnDuplicate" type="button">Duplicar etiqueta</button>
+        <button id="btnPrint" class="primary" type="button">Imprimir</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <div id="freeControls" class="section">
+          <h2>Modo livre</h2>
+          <div class="toolbar" role="toolbar" aria-label="Formatacao">
+            <button class="icon" type="button" data-command="bold" title="Negrito">B</button>
+            <button class="icon" type="button" data-command="italic" title="Italico"><i>I</i></button>
+            <button class="icon" type="button" data-command="justifyLeft" title="Alinhar esquerda">&#8676;</button>
+            <button class="icon" type="button" data-command="justifyCenter" title="Centralizar">&#8596;</button>
+            <button class="icon" type="button" data-command="justifyRight" title="Alinhar direita">&#8677;</button>
+            <select id="fontSize" title="Tamanho da fonte">
+              <option value="18">18</option>
+              <option value="22" selected>22</option>
+              <option value="28">28</option>
+              <option value="36">36</option>
+              <option value="48">48</option>
+              <option value="64">64</option>
+            </select>
+          </div>
+          <div id="freeEditor" class="editor" contenteditable="true" spellcheck="false">OP: 7420<br>PECAS: 215<br><b>05/05</b></div>
+          <p class="hint">Escreva como no WordPad. A previa ao lado mostra exatamente o conteudo que sera enviado para impressao.</p>
+        </div>
+
+        <div id="opControls" class="section hidden">
+          <h2>Modo conferencia OP</h2>
+          <label>
+            Numero da OP
+            <input id="opNumber" type="text" value="7420" maxlength="30">
+          </label>
+          <div class="grid-2">
+            <label>
+              Volumes
+              <input id="opTotal" type="number" min="1" max="999" value="20">
+            </label>
+            <label>
+              Iniciar em
+              <input id="opStart" type="number" min="1" max="999" value="1">
+            </label>
+          </div>
+          <label>
+            Texto menor
+            <input id="opNote" type="text" value="CONFERENCIA OP" maxlength="40">
+          </label>
+          <p class="hint">Exemplo: com 20 volumes, o programa gera 1/20, 2/20, 3/20 ate 20/20.</p>
+        </div>
+
+        <div id="volumesControls" class="section hidden">
+          <h2>Modo volumes</h2>
+          <label>
+            Titulo
+            <input id="volumesTitle" type="text" value="" maxlength="40" placeholder="Ex: Nome da peca">
+          </label>
+          <div class="grid-2">
+            <label>
+              Quantidade
+              <input id="volumesTotal" type="number" min="1" max="999" value="5">
+            </label>
+            <label>
+              Iniciar em
+              <input id="volumesStart" type="number" min="1" max="999" value="1">
+            </label>
+          </div>
+          <p class="hint">Gera uma etiqueta por volume, no formato 1/5, 2/5, 3/5.</p>
+        </div>
+      </aside>
+
+      <section class="preview-area" aria-label="Previa da impressao">
+        <div class="preview-head">
+          <span>Previa da impressao</span>
+          <span id="previewCount" class="preview-count">1 etiqueta</span>
+        </div>
+        <div id="sheetList" class="sheet-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="passwordOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <form id="passwordForm" class="modal">
+      <h2 id="passwordTitle">Configuracao</h2>
+      <p class="hint">Informe a senha para acessar a tela de configuracao da impressora.</p>
+      <label>
+        Senha
+        <input id="settingsPassword" type="password" autocomplete="off">
+      </label>
+      <div id="passwordError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button id="btnCancelPassword" type="button">Cancelar</button>
+        <button class="primary" type="submit">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="settingsOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <section class="modal settings">
+      <h2 id="settingsTitle">Configuracao da impressora</h2>
+      <label>
+        Endereco da impressora
+        <input id="printerAddress" type="text" placeholder="IP, hostname ou nome Windows" autocomplete="off">
+      </label>
+      <label>
+        Impressoras instaladas
+        <select id="printerSelect" title="Impressora"></select>
+      </label>
+      <div class="grid-2">
+        <button id="btnRefreshPrinters" type="button" title="Atualizar impressoras">Atualizar</button>
+        <button id="btnSavePrinter" class="primary" type="button">Salvar endereco</button>
+      </div>
+      <div id="printerStatus" class="printer-status">Configure o endereco para enviar direto, sem janela do Windows.</div>
+      <p class="hint">O servico do instalador bloqueia papel A4 nesta Zebra e mostra um aviso se alguem tentar enviar folha A4.</p>
+
+      <div class="section" style="border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px;">
+        <h2>Alterar senha</h2>
+        <label>
+          Senha atual
+          <input id="currentPassword" type="password" autocomplete="off">
+        </label>
+        <label>
+          Nova senha
+          <input id="newPassword" type="password" autocomplete="off">
+        </label>
+        <label>
+          Confirmar nova senha
+          <input id="confirmPassword" type="password" autocomplete="off">
+        </label>
+        <div id="passwordChangeError" class="modal-error"></div>
+        <div class="modal-actions">
+          <button id="btnChangePassword" type="button">Alterar senha</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnCloseSettings" type="button">Fechar</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      mode: "free",
+      copies: 1,
+      printers: [],
+      config: {
+        printerAddress: "",
+        printerName: "",
+        printerPort: 9100
+      }
+    };
+
+    const els = {
+      tabFree: document.querySelector("#tabFree"),
+      tabOp: document.querySelector("#tabOp"),
+      tabVolumes: document.querySelector("#tabVolumes"),
+      freeControls: document.querySelector("#freeControls"),
+      opControls: document.querySelector("#opControls"),
+      volumesControls: document.querySelector("#volumesControls"),
+      freeEditor: document.querySelector("#freeEditor"),
+      fontSize: document.querySelector("#fontSize"),
+      opNumber: document.querySelector("#opNumber"),
+      opTotal: document.querySelector("#opTotal"),
+      opStart: document.querySelector("#opStart"),
+      opNote: document.querySelector("#opNote"),
+      volumesTitle: document.querySelector("#volumesTitle"),
+      volumesTotal: document.querySelector("#volumesTotal"),
+      volumesStart: document.querySelector("#volumesStart"),
+      sheetList: document.querySelector("#sheetList"),
+      previewCount: document.querySelector("#previewCount"),
+      printerSelect: document.querySelector("#printerSelect"),
+      printerAddress: document.querySelector("#printerAddress"),
+      printerStatus: document.querySelector("#printerStatus"),
+      btnRefreshPrinters: document.querySelector("#btnRefreshPrinters"),
+      btnSavePrinter: document.querySelector("#btnSavePrinter"),
+      btnSettings: document.querySelector("#btnSettings"),
+      btnDuplicate: document.querySelector("#btnDuplicate"),
+      btnPrint: document.querySelector("#btnPrint"),
+      passwordOverlay: document.querySelector("#passwordOverlay"),
+      settingsOverlay: document.querySelector("#settingsOverlay"),
+      passwordForm: document.querySelector("#passwordForm"),
+      settingsPassword: document.querySelector("#settingsPassword"),
+      passwordError: document.querySelector("#passwordError"),
+      btnCancelPassword: document.querySelector("#btnCancelPassword"),
+      btnCloseSettings: document.querySelector("#btnCloseSettings"),
+      currentPassword: document.querySelector("#currentPassword"),
+      newPassword: document.querySelector("#newPassword"),
+      confirmPassword: document.querySelector("#confirmPassword"),
+      passwordChangeError: document.querySelector("#passwordChangeError"),
+      btnChangePassword: document.querySelector("#btnChangePassword")
+    };
+
+    function clampNumber(value, min, max, fallback) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return fallback;
+      return Math.min(max, Math.max(min, number));
+    }
+
+    function sanitizeText(value) {
+      return String(value || "").trim();
+    }
+
+    function applyPageSize() {
+      const padding = 6;
+      document.documentElement.style.setProperty("--label-w", "100mm");
+      document.documentElement.style.setProperty("--label-h", "65mm");
+      document.querySelectorAll(".label-inner").forEach((inner) => {
+        inner.style.padding = `${padding}mm`;
+      });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.copies = 1;
+      els.tabFree.classList.toggle("active", mode === "free");
+      els.tabOp.classList.toggle("active", mode === "op");
+      els.tabVolumes.classList.toggle("active", mode === "volumes");
+      els.freeControls.classList.toggle("hidden", mode !== "free");
+      els.opControls.classList.toggle("hidden", mode !== "op");
+      els.volumesControls.classList.toggle("hidden", mode !== "volumes");
+      els.btnDuplicate.classList.toggle("hidden", mode !== "free");
+      render();
+    }
+
+    function makePage(contentNode) {
+      const page = document.createElement("article");
+      page.className = "label-page";
+
+      const inner = document.createElement("div");
+      inner.className = "label-inner";
+      inner.style.padding = "6mm";
+      inner.appendChild(contentNode);
+      page.appendChild(inner);
+
+      return page;
+    }
+
+    function renderFree() {
+      const pages = [];
+      for (let index = 0; index < state.copies; index += 1) {
+        const content = document.createElement("div");
+        content.className = "free-label";
+        content.innerHTML = els.freeEditor.innerHTML || "&nbsp;";
+        pages.push(makePage(content));
+      }
+      return pages;
+    }
+
+    function renderOp() {
+      const total = clampNumber(els.opTotal.value, 1, 999, 1);
+      const start = clampNumber(els.opStart.value, 1, total, 1);
+      const opNumber = sanitizeText(els.opNumber.value) || "OP";
+      const note = sanitizeText(els.opNote.value);
+      const pages = [];
+
+      for (let current = start; current <= total; current += 1) {
+        const content = document.createElement("div");
+        content.className = "op-label";
+        content.innerHTML = `
+          <div class="heli-logo" aria-hidden="true">
+            <img src="assets/sallo-logo.webp" alt="">
+          </div>
+          <div class="op-info">
+            <div class="op-number">OP: ${escapeHtml(opNumber)}</div>
+            ${note ? `<div class="op-small">${escapeHtml(note)}</div>` : ""}
+            <div class="op-volume">${current}/${total}</div>
+          </div>
+        `;
+        pages.push(makePage(content));
+      }
+
+      return pages;
+    }
+
+    function renderVolumes() {
+      const total = clampNumber(els.volumesTotal.value, 1, 999, 1);
+      const start = clampNumber(els.volumesStart.value, 1, total, 1);
+      const title = sanitizeText(els.volumesTitle.value);
+      const pages = [];
+
+      for (let current = start; current <= total; current += 1) {
+        const content = document.createElement("div");
+        content.className = "volumes-label";
+        content.innerHTML = `
+          <div class="heli-logo" aria-hidden="true">
+            <img src="assets/sallo-logo.webp" alt="">
+          </div>
+          <div class="op-info">
+            ${title ? `<div class="op-number">${escapeHtml(title)}</div>` : ""}
+            <div class="op-small">VOLUME</div>
+            <div class="op-volume">${current}/${total}</div>
+          </div>
+        `;
+        pages.push(makePage(content));
+      }
+
+      return pages;
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    function render() {
+      applyPageSize();
+      const pages = state.mode === "free"
+        ? renderFree()
+        : state.mode === "op"
+        ? renderOp()
+        : renderVolumes();
+      els.sheetList.replaceChildren(...pages);
+      const count = pages.length;
+      els.previewCount.textContent = `${count} ${count === 1 ? "etiqueta" : "etiquetas"}`;
+    }
+
+    function printerOptionLabel(printer) {
+      const extra = [];
+      if (printer.hostAddress) extra.push(printer.hostAddress);
+      if (printer.isDefault) extra.push("padrao");
+      return extra.length
+        ? `${printer.displayName} (${extra.join(" · ")})`
+        : printer.displayName;
+    }
+
+    function currentAddress() {
+      return sanitizeText(els.printerAddress.value);
+    }
+
+    async function updatePrinterStatus() {
+      const address = currentAddress();
+      if (!address) {
+        els.printerStatus.textContent = "Informe o IP ou o nome da Zebra. A impressao sera enviada direto para esse endereco.";
+        return;
+      }
+
+      if (!window.etiquetasApp || typeof window.etiquetasApp.resolvePrinter !== "function") {
+        els.printerStatus.textContent = `Endereco salvo: ${address}. A impressao sera enviada direto, sem janela do Windows.`;
+        return;
+      }
+
+      try {
+        const resolved = await window.etiquetasApp.resolvePrinter(address);
+        if (!resolved.ok) {
+          els.printerStatus.textContent = resolved.error || "Nao foi possivel localizar a impressora.";
+          return;
+        }
+
+        if (resolved.mode === "raw") {
+          els.printerStatus.textContent = `Envio direto para ${resolved.printer.displayName} na porta 9100. O guarda A4 continua vigiando a fila Windows desta Zebra.`;
+          return;
+        }
+
+        els.printerStatus.textContent = `Impressao direta em ${resolved.printer.displayName}. Papel A4 nesta Zebra sera bloqueado pelo servico do instalador.`;
+      } catch (_error) {
+        els.printerStatus.textContent = `Endereco configurado: ${address}`;
+      }
+    }
+
+    function openPasswordPrompt() {
+      els.passwordError.textContent = "";
+      els.settingsPassword.value = "";
+      els.passwordOverlay.classList.remove("hidden");
+      window.setTimeout(() => els.settingsPassword.focus(), 0);
+    }
+
+    function closePasswordPrompt() {
+      els.passwordOverlay.classList.add("hidden");
+      els.settingsPassword.value = "";
+      els.passwordError.textContent = "";
+    }
+
+    async function openSettings() {
+      closePasswordPrompt();
+      els.settingsOverlay.classList.remove("hidden");
+      els.passwordChangeError.textContent = "";
+      els.currentPassword.value = "";
+      els.newPassword.value = "";
+      els.confirmPassword.value = "";
+      await loadPrinters();
+      await updatePrinterStatus();
+    }
+
+    function closeSettings() {
+      els.settingsOverlay.classList.add("hidden");
+    }
+
+    async function submitPassword(event) {
+      event.preventDefault();
+      const password = els.settingsPassword.value;
+      if (!password) {
+        els.passwordError.textContent = "Informe a senha.";
+        return;
+      }
+
+      if (!window.etiquetasApp || typeof window.etiquetasApp.verifySettingsPassword !== "function") {
+        if (password === "sallo") {
+          await openSettings();
+          return;
+        }
+        els.passwordError.textContent = "Senha incorreta.";
+        return;
+      }
+
+      const ok = await window.etiquetasApp.verifySettingsPassword(password);
+      if (!ok) {
+        els.passwordError.textContent = "Senha incorreta.";
+        els.settingsPassword.select();
+        return;
+      }
+
+      await openSettings();
+    }
+
+    async function changeSettingsPassword() {
+      const current = els.currentPassword.value;
+      const next = els.newPassword.value.trim();
+      const confirm = els.confirmPassword.value.trim();
+
+      if (!current || !next || !confirm) {
+        els.passwordChangeError.textContent = "Preencha a senha atual e a nova senha.";
+        return;
+      }
+      if (next !== confirm) {
+        els.passwordChangeError.textContent = "A confirmacao nao confere com a nova senha.";
+        return;
+      }
+
+      if (!window.etiquetasApp || typeof window.etiquetasApp.changeSettingsPassword !== "function") {
+        els.passwordChangeError.textContent = "Nao foi possivel alterar a senha neste modo.";
+        return;
+      }
+
+      const result = await window.etiquetasApp.changeSettingsPassword({ current, next });
+      if (!result || !result.ok) {
+        els.passwordChangeError.textContent = result && result.error ? result.error : "Nao foi possivel alterar a senha.";
+        return;
+      }
+
+      els.currentPassword.value = "";
+      els.newPassword.value = "";
+      els.confirmPassword.value = "";
+      els.passwordChangeError.textContent = "";
+      alert("Senha da configuracao alterada.");
+    }
+
+    async function savePrinterConfig(showAlert) {
+      const address = currentAddress();
+      const selected = els.printerSelect.value;
+      state.config.printerAddress = address;
+      if (!looksLikeNetwork(address)) {
+        state.config.printerName = selected || address;
+      } else if (selected) {
+        state.config.printerName = selected;
+      }
+
+      if (window.etiquetasApp && typeof window.etiquetasApp.saveConfig === "function") {
+        state.config = await window.etiquetasApp.saveConfig({
+          printerAddress: address,
+          printerName: state.config.printerName,
+          printerPort: 9100
+        });
+      }
+
+      await updatePrinterStatus();
+      if (showAlert) {
+        alert("Endereco da impressora salvo. A partir de agora o programa envia direto para ele.");
+      }
+    }
+
+    function looksLikeNetwork(value) {
+      return /^(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(value) ||
+        /^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?$/i.test(value);
+    }
+
+    async function loadPrinters() {
+      if (!window.etiquetasApp || typeof window.etiquetasApp.getPrinters !== "function") {
+        els.printerSelect.innerHTML = "<option>Impressora padrao</option>";
+        return;
+      }
+
+      const printers = await window.etiquetasApp.getPrinters();
+      state.printers = printers;
+      els.printerSelect.innerHTML = "";
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = printers.length ? "Escolher impressora instalada" : "Nenhuma impressora encontrada";
+      els.printerSelect.appendChild(placeholder);
+
+      printers.forEach((printer) => {
+        const option = document.createElement("option");
+        option.value = printer.name;
+        option.textContent = printerOptionLabel(printer);
+        els.printerSelect.appendChild(option);
+      });
+
+      const savedName = state.config.printerName || "";
+      const savedAddress = state.config.printerAddress || "";
+      const selectedExists = printers.some((printer) => printer.name === savedName);
+      if (selectedExists) {
+        els.printerSelect.value = savedName;
+      }
+
+      if (!els.printerAddress.value) {
+        if (savedAddress) {
+          els.printerAddress.value = savedAddress;
+        } else if (selectedExists) {
+          els.printerAddress.value = savedName;
+        }
+      }
+
+      await updatePrinterStatus();
+    }
+
+    async function loadConfig() {
+      if (!window.etiquetasApp || typeof window.etiquetasApp.getConfig !== "function") {
+        return;
+      }
+
+      state.config = await window.etiquetasApp.getConfig();
+      if (state.config.printerAddress) {
+        els.printerAddress.value = state.config.printerAddress;
+      } else if (state.config.printerName) {
+        els.printerAddress.value = state.config.printerName;
+      }
+    }
+
+    document.querySelectorAll("[data-command]").forEach((button) => {
+      button.addEventListener("click", () => {
+        els.freeEditor.focus();
+        document.execCommand(button.dataset.command, false, null);
+        render();
+      });
+    });
+
+    els.fontSize.addEventListener("change", () => {
+      els.freeEditor.focus();
+      document.execCommand("fontSize", false, "7");
+      document.querySelectorAll("#freeEditor font[size='7']").forEach((font) => {
+        font.removeAttribute("size");
+        font.style.fontSize = `${els.fontSize.value}pt`;
+      });
+      render();
+    });
+
+    els.tabFree.addEventListener("click", () => setMode("free"));
+    els.tabOp.addEventListener("click", () => setMode("op"));
+    els.tabVolumes.addEventListener("click", () => setMode("volumes"));
+
+    els.btnDuplicate.addEventListener("click", () => {
+      state.copies += 1;
+      render();
+    });
+
+    els.printerSelect.addEventListener("change", () => {
+      const selected = state.printers.find((printer) => printer.name === els.printerSelect.value);
+      if (selected) {
+        els.printerAddress.value = selected.hostAddress || selected.name;
+        state.config.printerName = selected.name;
+      }
+    });
+
+    els.btnRefreshPrinters.addEventListener("click", () => {
+      loadPrinters();
+    });
+
+    els.btnSavePrinter.addEventListener("click", () => {
+      savePrinterConfig(true);
+    });
+
+    els.btnSettings.addEventListener("click", openPasswordPrompt);
+    els.btnCancelPassword.addEventListener("click", closePasswordPrompt);
+    els.passwordForm.addEventListener("submit", submitPassword);
+    els.btnCloseSettings.addEventListener("click", closeSettings);
+    els.btnChangePassword.addEventListener("click", changeSettingsPassword);
+    els.passwordOverlay.addEventListener("click", (event) => {
+      if (event.target === els.passwordOverlay) closePasswordPrompt();
+    });
+    els.settingsOverlay.addEventListener("click", (event) => {
+      if (event.target === els.settingsOverlay) closeSettings();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!els.settingsOverlay.classList.contains("hidden")) closeSettings();
+      else if (!els.passwordOverlay.classList.contains("hidden")) closePasswordPrompt();
+    });
+
+    els.btnPrint.addEventListener("click", async () => {
+      render();
+      const address = sanitizeText(state.config.printerAddress || state.config.printerName);
+      if (!address) {
+        alert("A impressora ainda nao foi configurada. Clique em Configuracao e informe a senha.");
+        openPasswordPrompt();
+        return;
+      }
+
+      if (window.etiquetasApp && typeof window.etiquetasApp.print === "function") {
+        els.btnPrint.disabled = true;
+        els.btnPrint.textContent = "Enviando...";
+
+        try {
+          const result = await window.etiquetasApp.print({
+            printerAddress: address,
+            deviceName: state.config.printerName
+          });
+          if (!result || !result.ok) {
+            alert(result && result.error ? result.error : "Nao foi possivel enviar para impressao. Confira o endereco da impressora na Configuracao.");
+          }
+        } catch (error) {
+          alert(`Nao foi possivel enviar para impressao: ${error.message}`);
+        } finally {
+          els.btnPrint.disabled = false;
+          els.btnPrint.textContent = "Imprimir";
+        }
+        return;
+      }
+
+      window.print();
+    });
+
+    [
+      "input",
+      "keyup",
+      "change",
+      "paste"
+    ].forEach((eventName) => {
+      document.addEventListener(eventName, (event) => {
+        if (
+          event.target.matches("input:not([type='password']), textarea, select") ||
+          event.target.closest("#freeEditor")
+        ) {
+          window.setTimeout(render, 0);
+        }
+      });
+    });
+
+    render();
+    loadConfig();
+  </script>
+</body>
+</html>

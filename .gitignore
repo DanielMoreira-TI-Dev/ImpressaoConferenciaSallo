@@ -1,0 +1,25 @@
+# Geral
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Node
+node_modules/
+dist/
+build/
+.env
+
+# Builds/instaladores Electron (nao versionar binarios de build)
+dist-atualizado/
+dist-barcode-1.0.2/
+dist-malhas-1.0.3/
+dist-malhas-1.0.4/
+dist-malhas-1.0.5/
+dist-malhas-1.0.6/
+dist-malhas-1.0.7/
+dist-instalador/
+
+# Instaladores compactados (muito grandes para o GitHub)
+*.rar
